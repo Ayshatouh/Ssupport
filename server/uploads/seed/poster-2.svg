@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <rect width="1200" height="1500" fill="#F8F5EE"/>
+  <rect x="0" y="0" width="1200" height="36" fill="#0B2E23"/>
+  <rect x="0" y="36" width="1200" height="8" fill="#B3262E"/>
+  <text x="88" y="126" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0B2E23" letter-spacing="5">MALAM IBRAHIM SHEKARAU</text>
+  <text x="1112" y="126" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#B3262E" letter-spacing="4">APC</text>
+  <path d="M88 740V410c0-160 120-260 284-260" fill="none" stroke="#0B2E23" stroke-width="2" opacity="0.3"/>
+  <path d="M1112 760V470c0-180-142-290-332-290" fill="none" stroke="#0B2E23" stroke-width="2" opacity="0.3"/>
+  <text x="80" y="372" font-family="Georgia, 'Times New Roman', serif" font-size="162" fill="#0B2E23" letter-spacing="-3">KANO</text>
+  <text x="80" y="552" font-family="Georgia, 'Times New Roman', serif" font-size="188" font-style="italic" fill="#0B2E23">Central</text>
+  <rect x="88" y="610" width="1024" height="2" fill="#0B2E23" opacity="0.18"/>
+  <text x="76" y="928" font-family="Georgia, 'Times New Roman', serif" font-size="330" fill="#B3262E" letter-spacing="-8">2027</text>
+  <text x="88" y="1024" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#0B2E23" letter-spacing="4">FOR SENATOR</text>
+  <text x="88" y="1076" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#44504A" letter-spacing="4">KANO CENTRAL SENATORIAL DISTRICT</text>
+  <rect x="88" y="1172" width="1024" height="148" fill="#0B2E23"/>
+  <text x="128" y="1240" font-family="Georgia, 'Times New Roman', serif" font-size="52" fill="#F8F5EE">Malam Ibrahim Shekarau</text>
+  <text x="128" y="1284" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#D8CCB6" letter-spacing="3">LEADERSHIP · SERVICE · KANO CENTRAL</text>
+  <text x="88" y="1392" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#6B7670" letter-spacing="4">PLACEHOLDER CAMPAIGN POSTER · NOT OFFICIAL MATERIAL</text>
+</svg>

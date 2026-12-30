@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <rect width="1200" height="1500" fill="#0B2E23"/>
+  <path d="M0 0h1200v210C900 130 720 360 480 280 300 220 140 300 0 250z" fill="#12392B"/>
+  <rect x="0" y="1230" width="1200" height="270" fill="#B3262E"/>
+  <text x="88" y="132" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#D8CCB6" letter-spacing="6">KANO CENTRAL · 2027</text>
+  <text x="84" y="368" font-family="Georgia, 'Times New Roman', serif" font-size="132" fill="#F8F5EE">A NEW</text>
+  <text x="84" y="512" font-family="Georgia, 'Times New Roman', serif" font-size="132" fill="#F8F5EE">CHAPTER</text>
+  <text x="88" y="598" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#D8CCB6" letter-spacing="6">FOR KANO CENTRAL</text>
+  <rect x="88" y="654" width="1024" height="2" fill="#D8CCB6" opacity="0.35"/>
+  <text x="84" y="870" font-family="Georgia, 'Times New Roman', serif" font-size="96" fill="#F8F5EE">Malam Ibrahim</text>
+  <text x="84" y="990" font-family="Georgia, 'Times New Roman', serif" font-size="126" font-style="italic" fill="#D8CCB6">Shekarau</text>
+  <text x="88" y="1080" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#F8F5EE" letter-spacing="5">SENATORIAL CANDIDATE · APC</text>
+  <g transform="translate(980 930)">
+    <circle r="96" fill="none" stroke="#D8CCB6" stroke-width="2" opacity="0.65"/>
+    <circle r="76" fill="none" stroke="#D8CCB6" stroke-width="1" opacity="0.4"/>
+    <text y="-8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#F8F5EE">’27</text>
+    <text y="35" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#D8CCB6" letter-spacing="3">KANO CENTRAL</text>
+  </g>
+  <text x="88" y="1340" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#F8F5EE">Leadership. Service. Kano Central.</text>
+  <text x="88" y="1416" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#F8F5EE" opacity="0.8" letter-spacing="4">PLACEHOLDER CAMPAIGN POSTER · NOT OFFICIAL MATERIAL</text>
+</svg>

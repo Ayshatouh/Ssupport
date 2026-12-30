@@ -1,0 +1,128 @@
+import { useEffect, useState } from 'react';
+import { ExternalLink } from 'lucide-react';
+import Seo from '../components/Seo.jsx';
+import HeroSlider from '../components/HeroSlider.jsx';
+import CampaignPanel from '../components/CampaignPanel.jsx';
+import CommentsSection from '../components/CommentsSection.jsx';
+import { useSite } from '../context/SiteContext.jsx';
+import { api } from '../lib/api.js';
+
+function VoteBanner({ settings }) {
+  return (
+    <section
+      aria-label={`Vote for ${settings.candidateName}`}
+      className="relative isolate overflow-hidden bg-green-950 py-12 text-center text-cream-50 sm:py-16"
+    >
+      <div className="absolute inset-0 bg-editorial-dots opacity-60" aria-hidden="true" />
+      <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-green-700/25 blur-3xl" aria-hidden="true" />
+      <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-green-700/20 blur-3xl" aria-hidden="true" />
+
+      <div className="container-shell relative">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.42em] text-[#E8B4AE] sm:text-xs">Vote For</p>
+        <p className="mx-auto mt-4 max-w-5xl font-display text-[1.9rem] font-bold uppercase leading-[1.08] tracking-[-0.015em] !text-cream-50 sm:text-[2.8rem] lg:text-[3.5rem]">
+          {settings.candidateName}
+          {settings.traditionalTitle && (
+            <span className="mt-2 block font-medium italic normal-case tracking-[-0.01em] text-[#F3D2CD]">
+              ({settings.traditionalTitle})
+            </span>
+          )}
+        </p>
+        <div className="mx-auto mt-6 w-fit border-t border-cream-50/20 px-8 pt-5">
+          <p className="font-display text-xl italic text-cream-100 sm:text-2xl">As Senator</p>
+          <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-cream-200/90 sm:text-[12px]">
+            Kano Central, {settings.electionYear}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SupportersSection({ candidateName }) {
+  return (
+    <section id="supporters" aria-labelledby="supporters-heading" className="scroll-mt-28 bg-white py-16 sm:py-20 lg:py-24">
+      <div className="container-shell">
+        <div className="relative overflow-hidden rounded-[26px] border border-green-900/10 bg-cream-50 p-6 shadow-card sm:p-10 lg:p-14">
+          <div className="absolute inset-y-0 left-0 w-1.5 bg-accent" aria-hidden="true" />
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-8">
+              <p className="eyebrow">Supporters</p>
+              <h2
+                id="supporters-heading"
+                className="mt-4 font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-green-950 sm:text-[2.5rem]"
+              >
+                Register for upcoming benefits.
+              </h2>
+              <p className="mt-4 max-w-2xl text-[15px] leading-8 text-ink-soft">
+                Supporters of {candidateName} are invited to register on TSASports for upcoming benefits.
+              </p>
+            </div>
+            <div className="lg:col-span-4 lg:flex lg:justify-end">
+              <a
+                href="https://tsasports.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary w-full sm:w-auto"
+              >
+                Register on TSASports
+                <ExternalLink size={16} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const { settings, infoBlocks } = useSite();
+  const [slides, setSlides] = useState([]);
+  const [slidesLoading, setSlidesLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    api('/slides')
+      .then((res) => {
+        if (active) setSlides(res.data || []);
+      })
+      .catch(() => {
+        if (active) setSlides([]);
+      })
+      .finally(() => {
+        if (active) setSlidesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <>
+      <Seo title={settings.siteTitle} description={settings.siteDescription} />
+
+      {/* HEADER HERO — sliding posters on the left (70%), campaign panel on the right (30%) */}
+      <section className="relative bg-cream-50 pb-6 pt-3 sm:pb-8 sm:pt-4" aria-label="Campaign homepage">
+        <div className="container-shell">
+          <div className="grid gap-4 lg:h-[calc(100svh-190px)] lg:min-h-[420px] lg:max-h-[820px] lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:gap-5">
+            <div className="h-[400px] sm:h-[480px] md:h-[560px] lg:h-full">
+              {slidesLoading ? (
+                <div className="h-full min-h-[360px] animate-pulse rounded-[26px] bg-green-100" role="status" aria-label="Loading sliding posters" />
+              ) : (
+                <HeroSlider slides={slides} />
+              )}
+            </div>
+            <CampaignPanel blocks={infoBlocks} candidateName={settings.candidateName} />
+          </div>
+        </div>
+      </section>
+
+      <VoteBanner settings={settings} />
+
+      <SupportersSection candidateName={settings.candidateName} />
+
+      {settings.commentsSectionVisible && <CommentsSection />}
+    </>
+  );
+}

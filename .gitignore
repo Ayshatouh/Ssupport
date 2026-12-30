@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+
+# Runtime uploads are not committed; seeded placeholder images are kept.
+server/uploads/*
+!server/uploads/seed/
+!server/uploads/seed/**

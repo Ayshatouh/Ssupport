@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5F0E6"/>
+      <stop offset="1" stop-color="#E4DDCE"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#0B2E23" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="1125" fill="url(#bg)"/>
+  <rect width="900" height="1125" fill="url(#dots)"/>
+  <rect x="38" y="38" width="824" height="1049" fill="none" stroke="#0B2E23" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M450 220c86 0 150 68 150 160v112H300V380c0-92 64-160 150-160z" fill="#0B2E23"/>
+  <path d="M205 865c12-158 98-255 245-255s233 97 245 255v35H205z" fill="#0B2E23"/>
+  <path d="M410 596l40 68 40-68-40-26z" fill="#B3262E"/>
+  <path d="M265 900h370" stroke="#F5F0E6" stroke-width="1.5" opacity="0.35"/>
+  <text x="450" y="954" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="43" fill="#F8F5EE" letter-spacing="1">MALAM IBRAHIM SHEKARAU</text>
+  <text x="450" y="1002" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#D8CCB6" letter-spacing="5">SENATORIAL CANDIDATE · KANO CENTRAL · 2027</text>
+  <rect x="318" y="1030" width="264" height="34" rx="17" fill="#B3262E"/>
+  <text x="450" y="1052" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" letter-spacing="2.2">OFFICIAL PORTRAIT PENDING</text>
+</svg>
