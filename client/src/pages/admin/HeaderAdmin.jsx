@@ -9,14 +9,11 @@ const TEXT_FIELDS = ['candidateName', 'traditionalTitle', 'party', 'partyShort',
 
 function LogoFallback() {
   return (
-    <div className="flex items-center gap-2.5" aria-hidden="true">
-      <span className="flex h-10 w-7 overflow-hidden rounded-md border border-green-900/10 shadow-sm">
-        <span className="flex-1 bg-green-800" />
-        <span className="flex-1 bg-white" />
-        <span className="flex-1 bg-accent" />
-      </span>
-      <span className="font-display text-lg font-bold tracking-[0.02em] text-green-950">APC</span>
-    </div>
+    <span className="flex h-[88px] w-[88px] overflow-hidden rounded-full border border-green-900/10 shadow-sm" aria-hidden="true">
+      <span className="flex-1 bg-green-800" />
+      <span className="flex-1 bg-white" />
+      <span className="flex-1 bg-accent" />
+    </span>
   );
 }
 
@@ -214,12 +211,11 @@ export default function HeaderAdmin() {
           <p className="eyebrow">Photograph</p>
           <h2 className="mt-3 font-display text-[1.6rem] font-bold leading-tight">Candidate photograph</h2>
           <p className="mt-2 text-sm leading-7 text-ink-soft">
-            Shown on the left side of the header. Until an official photograph is supplied, the labelled placeholder
-            stays in place.
+            Shown on the left side of the header.
           </p>
 
           <div className="mt-6 flex flex-col gap-5 sm:flex-row">
-            <div className="relative aspect-[4/5] w-full max-w-[170px] shrink-0 overflow-hidden rounded-2xl border border-green-900/10 bg-green-100">
+            <div className="relative aspect-square w-full max-w-[140px] shrink-0 overflow-hidden rounded-full border border-green-900/10 bg-green-100">
               <SafeImage
                 src={shownPortrait}
                 alt="Header photograph preview"
@@ -282,9 +278,9 @@ export default function HeaderAdmin() {
           </p>
 
           <div className="mt-6 flex flex-col gap-5 sm:flex-row">
-            <div className="flex h-[120px] w-full max-w-[170px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-green-900/10 bg-cream-50 p-4">
+            <div className="flex h-[140px] w-[140px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-green-900/10 bg-cream-50">
               {shownLogo ? (
-                <img src={shownLogo} alt="Party logo preview" className="max-h-full w-auto max-w-full object-contain" />
+                <img src={shownLogo} alt="Party logo preview" className="h-full w-full object-contain p-3" />
               ) : (
                 <LogoFallback />
               )}

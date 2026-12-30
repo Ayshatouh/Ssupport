@@ -3,13 +3,14 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import {
   ExternalLink,
   Image as ImageIcon,
-  Info,
   LayoutDashboard,
+  ListChecks,
   LogOut,
   Menu,
   MessageSquare,
   Settings,
   UserRound,
+  Users,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -25,7 +26,7 @@ const NAV_GROUPS = [
     label: 'Homepage',
     items: [
       { to: '/admin/slides', label: 'Sliding posters', icon: ImageIcon },
-      { to: '/admin/campaign-info', label: 'Campaign panel', icon: Info },
+      { to: '/admin/campaign-info', label: 'Why vote for', icon: ListChecks },
       { to: '/admin/header', label: 'Header & branding', icon: UserRound },
     ],
   },
@@ -35,7 +36,10 @@ const NAV_GROUPS = [
   },
   {
     label: 'Settings',
-    items: [{ to: '/admin/settings', label: 'Website settings', icon: Settings }],
+    items: [
+      { to: '/admin/users', label: 'Users', icon: Users },
+      { to: '/admin/settings', label: 'Website settings', icon: Settings },
+    ],
   },
 ];
 
@@ -151,7 +155,7 @@ export default function AdminLayout() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[12.5px] font-semibold text-cream-50">{admin?.name}</p>
-              <p className="truncate text-[10.5px] text-cream-300/55">{admin?.email}</p>
+              <p className="truncate text-[10.5px] text-cream-300/55">{admin?.username ? `@${admin.username}` : ''}</p>
             </div>
             <button
               type="button"

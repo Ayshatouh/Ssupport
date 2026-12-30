@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config, sequelize, connectDatabase, Admin, Slide, InfoBlock, Comment } from './models/index.js';
+import { ensureAdminUsernameColumn } from './lib/admins.js';
 import publicRoutes from './routes/public.js';
 import authRoutes from './routes/auth.js';
 import adminRoutes from './routes/admin.js';
@@ -92,6 +93,7 @@ app.use(errorHandler);
 async function start() {
   await connectDatabase();
   await sequelize.sync();
+  await ensureAdminUsernameColumn();
   app.listen(config.port, '127.0.0.1', () => {
     console.log(`API listening on http://127.0.0.1:${config.port}`);
   });

@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
+import { Op } from 'sequelize';
 import { Admin, config } from '../models/index.js';
 import { AUTH_COOKIE, signToken, cookieOptions, requireAdmin } from '../lib/auth.js';
 import { asyncHandler, parseWith, HttpError } from '../lib/http.js';
@@ -19,7 +20,7 @@ const loginLimiter = rateLimit({
 });
 
 const loginSchema = z.object({
-  email: z.string().trim().email('Enter a valid email address.').max(160),
+  username: z.string().trim().min(1, 'Enter your username.').max(80),
   password: z.string().min(1, 'Enter your password.').max(200),
 });
 
@@ -28,8 +29,11 @@ router.post(
   loginLimiter,
   asyncHandler(async (req, res) => {
     const data = parseWith(loginSchema, req.body || {});
-    const admin = await Admin.findOne({ where: { email: data.email.toLowerCase() } });
-    const genericError = new HttpError(401, 'The email address or password is incorrect.');
+    const key = data.username.toLowerCase();
+    const admin = await Admin.findOne({
+      where: { [Op.or]: [{ username: key }, { email: key }] },
+    });
+    const genericError = new HttpError(401, 'The username or password is incorrect.');
     if (!admin) throw genericError;
     const valid = await bcrypt.compare(data.password, admin.passwordHash);
     if (!valid) throw genericError;
@@ -37,7 +41,7 @@ router.post(
     await admin.update({ lastLoginAt: new Date() });
     const token = signToken(admin);
     res.cookie(AUTH_COOKIE, token, cookieOptions());
-    res.json({ data: { id: admin.id, name: admin.name, email: admin.email } });
+    res.json({ data: { id: admin.id, name: admin.name, username: admin.username, email: admin.email } });
   }),
 );
 
@@ -54,7 +58,7 @@ router.get(
     if (!token) return res.json({ data: null });
     try {
       const payload = jwt.verify(token, config.jwtSecret, { issuer: 'shekarau-2027' });
-      const admin = await Admin.findByPk(payload.sub, { attributes: ['id', 'name', 'email'] });
+      const admin = await Admin.findByPk(payload.sub, { attributes: ['id', 'name', 'username', 'email'] });
       return res.json({ data: admin || null });
     } catch {
       return res.json({ data: null });

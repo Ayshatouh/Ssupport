@@ -1,4 +1,4 @@
-export const FOOTER_CREDIT = 'COURTESY OF GAPOPA CLASS 1985.';
+export const FOOTER_CREDIT = 'Courtesy of Hon. Ahmad Muazu (Kawu Rossi) By GAPOPA CLASS 1985.';
 
 export const DEFAULT_SETTINGS = {
   candidateName: 'Malam Ibrahim Shekarau',
@@ -13,17 +13,30 @@ export const DEFAULT_SETTINGS = {
   portraitAlt: 'Placeholder for the official photograph of Malam Ibrahim Shekarau',
   logoUrl: '',
   commentsSectionVisible: true,
+  supportersCountVisible: false,
+  supportersCount: 0,
+  supportersCountManual: false,
   footerCredit: FOOTER_CREDIT,
 };
 
-export const DEFAULT_INFO_BLOCKS = [
-  {
-    heading: 'For Kano Central',
-    description:
-      'Verified details of Malam Ibrahim Shekarau’s candidature for Kano Central will be published here after approval by the campaign.',
-    isPlaceholder: true,
-  },
+export const DEFAULT_CAMPAIGN_POINTS = [
+  'Malam Ibrahim Shekarau for Senate',
+  'Kano Central Senatorial District',
+  'All Progressives Congress (APC)',
+  'Sardaunan Kano',
+  'The 2027 contest',
+  'Leadership and public service',
+  'Community engagement across the district',
+  'Youth and women participation',
+  'Register on TSASports for upcoming activities',
+  'A new chapter for Kano Central',
 ];
+
+export const DEFAULT_INFO_BLOCKS = DEFAULT_CAMPAIGN_POINTS.map((heading) => ({
+  heading,
+  description: heading,
+  isPlaceholder: false,
+}));
 
 export const DEFAULT_SLIDES = [
   {

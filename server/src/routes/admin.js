@@ -166,8 +166,8 @@ router.delete(
 /* ------------------------------- Info blocks ------------------------------ */
 
 const infoSchema = z.object({
-  heading: z.string().trim().min(2, 'Heading must be at least 2 characters.').max(160),
-  description: z.string().trim().min(2, 'Description must be at least 2 characters.').max(800),
+  heading: z.string().trim().min(2, 'Point must be at least 2 characters.').max(160),
+  description: z.string().trim().max(800).optional().default(''),
 });
 
 router.get(
@@ -214,7 +214,8 @@ router.post(
   asyncHandler(async (req, res) => {
     const data = parseWith(infoSchema, req.body || {});
     const block = await InfoBlock.create({
-      ...data,
+      heading: data.heading,
+      description: data.description || data.heading,
       isPlaceholder: boolFromBody(req.body.isPlaceholder, false),
       isActive: boolFromBody(req.body.isActive, true),
       sortOrder: await nextSortOrder(InfoBlock),
@@ -230,7 +231,8 @@ router.put(
     if (!block) throw new HttpError(404, 'Information block not found.');
     const data = parseWith(infoSchema, req.body || {});
     await block.update({
-      ...data,
+      heading: data.heading,
+      description: data.description || data.heading,
       isPlaceholder: boolFromBody(req.body.isPlaceholder, block.isPlaceholder),
       isActive: boolFromBody(req.body.isActive, block.isActive),
     });
@@ -320,9 +322,16 @@ function validateSettingValue(key, value) {
   if (key === 'footerCredit') {
     throw new HttpError(400, 'The footer credit is fixed and cannot be changed.');
   }
-  if (key === 'commentsSectionVisible') {
-    if (typeof value !== 'boolean') throw new HttpError(400, 'commentsSectionVisible must be true or false.');
+  if (key === 'commentsSectionVisible' || key === 'supportersCountVisible' || key === 'supportersCountManual') {
+    if (typeof value !== 'boolean') throw new HttpError(400, `${key} must be true or false.`);
     return value;
+  }
+  if (key === 'supportersCount') {
+    const parsed = typeof value === 'number' ? value : Number.parseInt(String(value).replace(/,/g, ''), 10);
+    if (!Number.isInteger(parsed) || parsed < 0 || parsed > 999999999) {
+      throw new HttpError(400, 'Supporters count must be a whole number from 0 to 999,999,999.');
+    }
+    return parsed;
   }
   const rule = SETTING_RULES[key];
   if (!rule) throw new HttpError(400, `Unknown setting: ${key}`);
@@ -414,6 +423,72 @@ router.put(
     if (!valid) throw new HttpError(400, 'The current password is incorrect.');
     await admin.update({ passwordHash: await bcrypt.hash(data.newPassword, 12) });
     res.json({ data: { updated: true } });
+  }),
+);
+
+/* ---------------------------------- Users --------------------------------- */
+
+const usernameSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(/^[a-z0-9._-]{3,40}$/, 'Username must be 3–40 letters, numbers, dots, hyphens or underscores.');
+
+const newUserSchema = z.object({
+  name: z.string().trim().min(2, 'Enter the person’s name.').max(100),
+  username: usernameSchema,
+  password: z
+    .string()
+    .min(10, 'Password must be at least 10 characters.')
+    .max(200)
+    .regex(/[A-Z]/, 'Password must include an uppercase letter.')
+    .regex(/[a-z]/, 'Password must include a lowercase letter.')
+    .regex(/[0-9]/, 'Password must include a number.'),
+});
+
+router.get(
+  '/users',
+  asyncHandler(async (req, res) => {
+    const users = await Admin.findAll({
+      attributes: ['id', 'name', 'username', 'lastLoginAt', 'createdAt'],
+      order: [
+        ['createdAt', 'ASC'],
+        ['id', 'ASC'],
+      ],
+    });
+    res.json({ data: users });
+  }),
+);
+
+router.post(
+  '/users',
+  asyncHandler(async (req, res) => {
+    const data = parseWith(newUserSchema, req.body || {});
+    const taken = await Admin.findOne({ where: { username: data.username } });
+    if (taken) throw new HttpError(409, 'That username is already in use.');
+    const user = await Admin.create({
+      name: data.name,
+      username: data.username,
+      email: `${data.username}@local.admin`,
+      passwordHash: await bcrypt.hash(data.password, 12),
+    });
+    res.status(201).json({
+      data: { id: user.id, name: user.name, username: user.username, lastLoginAt: user.lastLoginAt, createdAt: user.createdAt },
+    });
+  }),
+);
+
+router.delete(
+  '/users/:id',
+  asyncHandler(async (req, res) => {
+    const id = Number(req.params.id);
+    if (id === req.admin.id) throw new HttpError(400, 'You cannot delete the account you are signed in with.');
+    const count = await Admin.count();
+    if (count <= 1) throw new HttpError(400, 'The last administrator account cannot be deleted.');
+    const user = await Admin.findByPk(id);
+    if (!user) throw new HttpError(404, 'User not found.');
+    await user.destroy();
+    res.json({ data: { deleted: true } });
   }),
 );
 

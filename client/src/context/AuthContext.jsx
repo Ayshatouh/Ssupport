@@ -30,8 +30,8 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('auth:expired', onExpired);
   }, []);
 
-  const login = useCallback(async (email, password) => {
-    const res = await api('/auth/login', { method: 'POST', body: { email, password } });
+  const login = useCallback(async (username, password) => {
+    const res = await api('/auth/login', { method: 'POST', body: { username, password } });
     setAdmin(res.data);
     return res.data;
   }, []);

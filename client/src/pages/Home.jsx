@@ -40,35 +40,37 @@ function VoteBanner({ settings }) {
 
 function SupportersSection({ candidateName }) {
   return (
-    <section id="supporters" aria-labelledby="supporters-heading" className="scroll-mt-28 bg-white py-16 sm:py-20 lg:py-24">
+    <section
+      id="supporters"
+      aria-labelledby="supporters-heading"
+      className="relative z-20 -mt-16 scroll-mt-28 pb-8 sm:-mt-20 sm:pb-10"
+    >
       <div className="container-shell">
-        <div className="relative overflow-hidden rounded-[26px] border border-green-900/10 bg-cream-50 p-6 shadow-card sm:p-10 lg:p-14">
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-green-900/10 bg-white px-5 py-4 shadow-[0_22px_50px_-12px_rgba(6,32,24,0.45),0_8px_16px_-8px_rgba(6,32,24,0.2)] sm:px-6 sm:py-4">
           <div className="absolute inset-y-0 left-0 w-1.5 bg-accent" aria-hidden="true" />
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <p className="eyebrow">Supporters</p>
+          <div className="flex flex-col gap-3 pl-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div className="min-w-0">
+              <p className="eyebrow !text-[10px]">Supporters</p>
               <h2
                 id="supporters-heading"
-                className="mt-4 font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-green-950 sm:text-[2.5rem]"
+                className="mt-1 font-display text-[1.15rem] font-bold leading-tight tracking-[-0.02em] text-green-950 sm:text-[1.35rem]"
               >
-                Register for upcoming benefits.
+                Register for upcoming activities.
               </h2>
-              <p className="mt-4 max-w-2xl text-[15px] leading-8 text-ink-soft">
+              <p className="mt-1 max-w-xl text-[12.5px] leading-5 text-ink-soft">
                 Supporters of {candidateName} are invited to register on TSASports for upcoming benefits.
               </p>
             </div>
-            <div className="lg:col-span-4 lg:flex lg:justify-end">
-              <a
-                href="https://tsasports.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary w-full sm:w-auto"
-              >
-                Register on TSASports
-                <ExternalLink size={16} aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
+            <a
+              href="https://tsasports.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary shrink-0 px-5 py-2.5 text-[13px] sm:w-auto"
+            >
+              Register on TSASports
+              <ExternalLink size={14} aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </div>
@@ -103,7 +105,7 @@ export default function Home() {
       <Seo title={settings.siteTitle} description={settings.siteDescription} />
 
       {/* HEADER HERO — sliding posters on the left (70%), campaign panel on the right (30%) */}
-      <section className="relative bg-cream-50 pb-6 pt-3 sm:pb-8 sm:pt-4" aria-label="Campaign homepage">
+      <section className="relative z-0 bg-cream-50 pb-8 pt-3 sm:pb-10 sm:pt-4" aria-label="Campaign homepage">
         <div className="container-shell">
           <div className="grid gap-4 lg:h-[calc(100svh-190px)] lg:min-h-[420px] lg:max-h-[820px] lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:gap-5">
             <div className="h-[400px] sm:h-[480px] md:h-[560px] lg:h-full">
@@ -113,14 +115,18 @@ export default function Home() {
                 <HeroSlider slides={slides} />
               )}
             </div>
-            <CampaignPanel blocks={infoBlocks} candidateName={settings.candidateName} />
+            <CampaignPanel
+              blocks={infoBlocks}
+              candidateName={settings.candidateName}
+              officeLine={`Kano Central · ${settings.electionYear}`}
+            />
           </div>
         </div>
       </section>
 
-      <VoteBanner settings={settings} />
-
       <SupportersSection candidateName={settings.candidateName} />
+
+      <VoteBanner settings={settings} />
 
       {settings.commentsSectionVisible && <CommentsSection />}
     </>

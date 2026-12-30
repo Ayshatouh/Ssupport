@@ -5,7 +5,7 @@ import { asyncHandler, HttpError } from './http.js';
 export const AUTH_COOKIE = 'shekarau_admin_token';
 
 export function signToken(admin) {
-  return jwt.sign({ sub: admin.id, email: admin.email, name: admin.name }, config.jwtSecret, {
+  return jwt.sign({ sub: admin.id, username: admin.username, name: admin.name }, config.jwtSecret, {
     expiresIn: '12h',
     issuer: 'shekarau-2027',
   });
@@ -34,7 +34,7 @@ export const requireAdmin = asyncHandler(async (req, res, next) => {
     throw new HttpError(401, 'Your session has expired. Please sign in again.');
   }
   const admin = await Admin.findByPk(payload.sub, {
-    attributes: ['id', 'name', 'email'],
+    attributes: ['id', 'name', 'username', 'email'],
   });
   if (!admin) throw new HttpError(401, 'This account is no longer active.');
   req.admin = admin;

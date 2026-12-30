@@ -10,7 +10,7 @@ export default function AdminLogin() {
   const { settings } = useSite();
   const navigate = useNavigate();
   const location = useLocation();
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -23,13 +23,13 @@ export default function AdminLogin() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
-    if (!email.trim() || !password) {
-      setError('Enter your email address and password.');
+    if (!username.trim() || !password) {
+      setError('Enter your username and password.');
       return;
     }
     setSubmitting(true);
     try {
-      await login(email.trim(), password);
+      await login(username.trim(), password);
       navigate(location.state?.from?.pathname || '/admin', { replace: true });
     } catch (err) {
       setError(err.message || 'Sign-in failed. Please try again.');
@@ -73,7 +73,7 @@ export default function AdminLogin() {
               One place to keep the campaign current.
             </h1>
             <p className="mt-6 max-w-md text-[15px] leading-8 text-cream-200/70">
-              Upload sliding posters, update the campaign panel, approve or hide supporter comments and keep every word accurate.
+              Upload sliding posters, update Why vote for, approve or hide supporter comments and keep every word accurate.
             </p>
             <div className="mt-9 inline-flex items-center gap-3 rounded-2xl border border-cream-50/10 bg-cream-50/[0.04] px-4 py-3">
               <ShieldCheck size={18} className="text-cream-300" aria-hidden="true" />
@@ -81,7 +81,9 @@ export default function AdminLogin() {
             </div>
           </div>
 
-          <p className="relative text-[10px] font-semibold uppercase tracking-[0.2em] text-cream-300/60">{settings.footerCredit}</p>
+          <p className="relative max-w-sm text-[10px] font-semibold leading-relaxed tracking-[0.06em] text-cream-300/60">
+            {settings.footerCredit}
+          </p>
         </div>
 
         {/* Right form panel */}
@@ -105,7 +107,7 @@ export default function AdminLogin() {
             <p className="eyebrow mt-7">Administrative access</p>
             <h2 className="mt-3 font-display text-[2.2rem] font-bold leading-[1.1] tracking-[-0.02em]">Sign in to the dashboard</h2>
             <p className="mt-3 text-sm leading-7 text-ink-soft">
-              Use the administrator account provided for this campaign website.
+              Sign in with your username and password.
             </p>
 
             {error && (
@@ -116,15 +118,15 @@ export default function AdminLogin() {
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>
               <div>
-                <label htmlFor="admin-email" className="label">Email address</label>
+                <label htmlFor="admin-username" className="label">Username</label>
                 <input
-                  id="admin-email"
-                  type="email"
+                  id="admin-username"
+                  type="text"
                   autoComplete="username"
                   className="field"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="admin@example.com"
+                  value={username}
+                  onChange={(event) => setUsername(event.target.value)}
+                  placeholder="admin"
                   required
                 />
               </div>

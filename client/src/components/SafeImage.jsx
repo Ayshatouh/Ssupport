@@ -28,7 +28,7 @@ export default function SafeImage({
   if (!src || status === 'error') {
     return (
       <div
-        className={`flex min-h-[120px] items-center justify-center bg-green-100 text-center text-green-800 ${className}`}
+        className={`flex min-h-0 items-center justify-center bg-green-100 text-center text-green-800 ${className}`}
         role="img"
         aria-label={fallbackLabel}
       >

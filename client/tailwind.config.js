@@ -66,11 +66,16 @@ export default {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        'marquee-y': {
+          '0%': { transform: 'translateY(0)' },
+          '100%': { transform: 'translateY(-50%)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
         'slow-zoom': 'slow-zoom 9s ease-out both',
         marquee: 'marquee 22s linear infinite',
+        'marquee-y': 'marquee-y 28s linear infinite',
       },
     },
   },

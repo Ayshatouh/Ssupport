@@ -116,6 +116,19 @@
   .text-shadow-hero {
     text-shadow: 0 2px 24px rgba(6, 32, 24, 0.35);
   }
+
+  .animate-marquee-y {
+    animation: marquee-y 28s linear infinite;
+  }
+}
+
+@keyframes marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

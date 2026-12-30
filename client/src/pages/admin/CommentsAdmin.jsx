@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Check, EyeOff, MessageSquare, Phone, Trash2 } from 'lucide-react';
+import { Check, EyeOff, MessageSquare, Phone, Trash2, Users } from 'lucide-react';
 import {
   ActionButton,
   AdminPageHeader,
@@ -32,13 +32,32 @@ export default function CommentsAdmin() {
   const [notice, setNotice] = useState(null);
   const [sectionVisible, setSectionVisible] = useState(Boolean(settings.commentsSectionVisible));
   const [sectionSaving, setSectionSaving] = useState(false);
+  const [countVisible, setCountVisible] = useState(Boolean(settings.supportersCountVisible));
+  const [countSaving, setCountSaving] = useState(false);
+  const [countValue, setCountValue] = useState(String(settings.supportersCount ?? 0));
+  const [countDirty, setCountDirty] = useState(false);
+  const [countNumberSaving, setCountNumberSaving] = useState(false);
   const [busyId, setBusyId] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
+  const approvedCount = items.filter((item) => item.status === 'approved').length;
+  const hiddenCount = items.length - approvedCount;
+  const countManual = Boolean(settings.supportersCountManual);
+
   useEffect(() => {
     setSectionVisible(Boolean(settings.commentsSectionVisible));
-  }, [settings.commentsSectionVisible]);
+    setCountVisible(Boolean(settings.supportersCountVisible));
+  }, [settings.commentsSectionVisible, settings.supportersCountVisible]);
+
+  useEffect(() => {
+    if (loading || countDirty) return;
+    if (countManual) {
+      setCountValue(String(settings.supportersCount ?? 0));
+    } else {
+      setCountValue(String(approvedCount));
+    }
+  }, [loading, countDirty, countManual, settings.supportersCount, approvedCount]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -82,6 +101,71 @@ export default function CommentsAdmin() {
     }
   };
 
+  const toggleCountVisible = async () => {
+    if (countSaving) return;
+    const next = !countVisible;
+    setCountSaving(true);
+    setNotice(null);
+    try {
+      const res = await api('/admin/settings', {
+        method: 'PUT',
+        body: { supportersCountVisible: next },
+      });
+      setSettings(res.data);
+      setCountVisible(Boolean(res.data.supportersCountVisible));
+      setNotice({
+        type: 'success',
+        text: res.data.supportersCountVisible
+          ? 'The supporters count is now visible on the website.'
+          : 'The supporters count is now hidden from the website.',
+      });
+    } catch (err) {
+      setNotice({ type: 'error', text: err.message || 'The supporters count setting could not be saved.' });
+    } finally {
+      setCountSaving(false);
+    }
+  };
+
+  const saveCount = async (event) => {
+    event.preventDefault();
+    if (countNumberSaving) return;
+    setCountNumberSaving(true);
+    setNotice(null);
+    try {
+      const res = await api('/admin/settings', {
+        method: 'PUT',
+        body: { supportersCount: countValue, supportersCountManual: true },
+      });
+      setSettings(res.data);
+      setCountValue(String(res.data.supportersCount ?? 0));
+      setCountDirty(false);
+      setNotice({ type: 'success', text: 'Supporters count saved. The website will show this number until you reset it.' });
+    } catch (err) {
+      setNotice({ type: 'error', text: err.message || 'The supporters count could not be saved.' });
+    } finally {
+      setCountNumberSaving(false);
+    }
+  };
+
+  const resetCount = async () => {
+    if (countNumberSaving) return;
+    setCountNumberSaving(true);
+    setNotice(null);
+    try {
+      const res = await api('/admin/settings', {
+        method: 'PUT',
+        body: { supportersCountManual: false },
+      });
+      setSettings(res.data);
+      setCountDirty(false);
+      setNotice({ type: 'success', text: 'The website will now show the number of approved comments.' });
+    } catch (err) {
+      setNotice({ type: 'error', text: err.message || 'The supporters count could not be reset.' });
+    } finally {
+      setCountNumberSaving(false);
+    }
+  };
+
   const changeStatus = async (item, status) => {
     setBusyId(item.id);
     setNotice(null);
@@ -117,9 +201,6 @@ export default function CommentsAdmin() {
       setDeleting(false);
     }
   };
-
-  const hiddenCount = items.filter((item) => item.status !== 'approved').length;
-  const approvedCount = items.length - hiddenCount;
 
   return (
     <>
@@ -159,6 +240,69 @@ export default function CommentsAdmin() {
             {sectionSaving ? 'Saving…' : sectionVisible ? 'Visible' : 'Hidden'}
           </span>
         </div>
+      </section>
+
+      <section className="admin-card mb-6 p-5 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex items-start gap-3.5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-100 text-green-800">
+              <Users size={19} aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="font-display text-xl font-bold leading-tight">Supporters count</h2>
+              <p className="mt-1.5 max-w-xl text-[12.5px] leading-6 text-ink-soft">
+                A large count card beside the comments. It follows the number of approved comments unless you save a
+                different figure.
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Toggle
+              checked={countVisible}
+              onChange={toggleCountVisible}
+              disabled={countSaving}
+              label={countVisible ? 'Hide the supporters count from the website' : 'Show the supporters count on the website'}
+            />
+            <span className="w-16 text-[12px] font-medium text-ink-muted">
+              {countSaving ? 'Saving…' : countVisible ? 'Visible' : 'Hidden'}
+            </span>
+          </div>
+        </div>
+        <form onSubmit={saveCount} className="mt-5 flex flex-col gap-3 border-t border-green-900/10 pt-5 sm:flex-row sm:items-end">
+          <div className="min-w-0 flex-1">
+            <label htmlFor="supporters-count" className="label">
+              Number to display
+            </label>
+            <input
+              id="supporters-count"
+              type="number"
+              min="0"
+              max="999999999"
+              step="1"
+              className="field"
+              value={countValue}
+              onChange={(event) => {
+                setCountDirty(true);
+                setCountValue(event.target.value);
+              }}
+            />
+            <p className="mt-1.5 text-[11.5px] text-ink-muted">
+              {countManual
+                ? `Showing a custom number. There ${approvedCount === 1 ? 'is' : 'are'} ${approvedCount} approved ${approvedCount === 1 ? 'comment' : 'comments'}.`
+                : `Currently the number of approved comments (${approvedCount}). Save a different number to override.`}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+            {countManual && (
+              <button type="button" className="btn-outline" onClick={resetCount} disabled={countNumberSaving}>
+                Use comment count
+              </button>
+            )}
+            <button type="submit" className="btn-primary" disabled={countNumberSaving}>
+              {countNumberSaving ? 'Saving…' : 'Save count'}
+            </button>
+          </div>
+        </form>
       </section>
 
       {error && (

@@ -24,6 +24,7 @@ export const config = {
   admin: {
     name: process.env.ADMIN_NAME || 'Campaign Administrator',
     email: process.env.ADMIN_EMAIL || 'admin@example.com',
+    username: (process.env.ADMIN_USERNAME || process.env.ADMIN_EMAIL || 'admin').split('@')[0].toLowerCase(),
     password: process.env.ADMIN_PASSWORD || '',
   },
   uploadsDir: path.resolve(__dirname, '../../uploads'),
@@ -52,6 +53,7 @@ export const Admin = sequelize.define(
   {
     id: { type: DataTypes.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
     name: { type: DataTypes.STRING(100), allowNull: false },
+    username: { type: DataTypes.STRING(80), allowNull: true, unique: true },
     email: { type: DataTypes.STRING(160), allowNull: false, unique: true },
     passwordHash: { type: DataTypes.STRING(255), allowNull: false },
     lastLoginAt: { type: DataTypes.DATE, allowNull: true },

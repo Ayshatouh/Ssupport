@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Image as ImageIcon, Info, MessageSquare, UploadCloud, UserRound } from 'lucide-react';
+import { ArrowUpRight, Image as ImageIcon, ListChecks, MessageSquare, UploadCloud, UserRound } from 'lucide-react';
 import { AdminPageHeader, Notice, Spinner } from '../../components/admin/AdminUI.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { api } from '../../lib/api.js';
@@ -47,11 +47,11 @@ export default function Dashboard() {
           tone: 'bg-accent-light text-accent-dark',
         },
         {
-          label: 'Campaign panel blocks',
+          label: 'Why vote for',
           value: stats.infoBlocks,
           note: 'Active in the right-hand panel',
           to: '/admin/campaign-info',
-          Icon: Info,
+          Icon: ListChecks,
           tone: 'bg-cream-200 text-green-900',
         },
       ]
@@ -60,7 +60,7 @@ export default function Dashboard() {
   const quickActions = [
     { label: 'Upload a poster', note: 'Sliding posters', to: '/admin/slides?new=1', Icon: UploadCloud },
     { label: 'Review comments', note: 'Approve or hide comments', to: '/admin/comments', Icon: MessageSquare },
-    { label: 'Edit campaign panel', note: 'Why vote for Malam Shekarau', to: '/admin/campaign-info', Icon: Info },
+    { label: 'Edit Why vote for', note: 'Ticked points beside the posters', to: '/admin/campaign-info', Icon: ListChecks },
     { label: 'Update header', note: 'Photograph, name & party logo', to: '/admin/header', Icon: UserRound },
   ];
 
@@ -136,8 +136,7 @@ export default function Dashboard() {
                 <p className="eyebrow">Publishing standard</p>
                 <h2 className="mt-3 font-display text-[1.6rem] font-bold leading-tight">Publish only verified facts.</h2>
                 <p className="mt-3 text-sm leading-7 text-ink-soft">
-                  Keep the placeholder label on campaign panel blocks until the campaign team supplies verified
-                  details. Approve only comments that are suitable for the public website.
+                  Approve only comments that are suitable for the public website. Check the homepage after you save.
                 </p>
               </div>
               <div className="mt-6 rounded-2xl bg-green-50 px-4 py-3.5 text-[12.5px] leading-6 text-green-800">

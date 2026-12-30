@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AdminPageHeader, Notice, Spinner } from '../../components/admin/AdminUI.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { api } from '../../lib/api.js';
 
 const FIELDS = ['siteTitle', 'siteDescription'];
 
 export default function SettingsAdmin() {
+  const { admin } = useAuth();
   const { setSettings } = useSite();
   const [form, setForm] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -139,10 +141,11 @@ export default function SettingsAdmin() {
       </form>
 
       <section className="admin-card mt-6 p-5 sm:p-7">
-        <p className="eyebrow">Account security</p>
-        <h2 className="mt-3 font-display text-[1.6rem] font-bold leading-tight">Change administrator password</h2>
+        <p className="eyebrow">Your account</p>
+        <h2 className="mt-3 font-display text-[1.6rem] font-bold leading-tight">Change your password</h2>
         <p className="mt-2 max-w-2xl text-sm leading-7 text-ink-soft">
-          Replace the initial password with one that only the campaign’s authorised administrator knows. Use at least 10
+          This updates the password for <span className="font-semibold text-green-950">@{admin?.username || 'your account'}</span>
+          , the account you are signed in with. Other administrators keep their own passwords. Use at least 10
           characters with uppercase, lowercase and a number.
         </p>
 
