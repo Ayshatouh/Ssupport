@@ -10,7 +10,6 @@ import AdminLogin from './pages/admin/AdminLogin.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
 import SlidesAdmin from './pages/admin/SlidesAdmin.jsx';
 import CampaignInfoAdmin from './pages/admin/CampaignInfoAdmin.jsx';
-import HeaderAdmin from './pages/admin/HeaderAdmin.jsx';
 import CommentsAdmin from './pages/admin/CommentsAdmin.jsx';
 import SettingsAdmin from './pages/admin/SettingsAdmin.jsx';
 import UsersAdmin from './pages/admin/UsersAdmin.jsx';
@@ -84,7 +83,7 @@ function AppRoutes() {
           <Route index element={<Dashboard />} />
           <Route path="slides" element={<SlidesAdmin />} />
           <Route path="campaign-info" element={<CampaignInfoAdmin />} />
-          <Route path="header" element={<HeaderAdmin />} />
+          <Route path="header" element={<Navigate to="/admin/settings" replace />} />
           <Route path="comments" element={<CommentsAdmin />} />
           <Route path="users" element={<UsersAdmin />} />
           <Route path="settings" element={<SettingsAdmin />} />

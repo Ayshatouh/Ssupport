@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { PenLine } from 'lucide-react';
 import Seo from '../components/Seo.jsx';
 import HeroSlider from '../components/HeroSlider.jsx';
 import CampaignPanel from '../components/CampaignPanel.jsx';
@@ -38,7 +38,7 @@ function VoteBanner({ settings }) {
   );
 }
 
-function SupportersSection({ candidateName }) {
+function SupportersSection({ candidateName, electionYear, commentsVisible }) {
   return (
     <section
       id="supporters"
@@ -55,22 +55,18 @@ function SupportersSection({ candidateName }) {
                 id="supporters-heading"
                 className="mt-1 font-display text-[1.15rem] font-bold leading-tight tracking-[-0.02em] text-green-950 sm:text-[1.35rem]"
               >
-                Register for upcoming activities.
+                Show your support.
               </h2>
               <p className="mt-1 max-w-xl text-[12.5px] leading-5 text-ink-soft">
-                Supporters of {candidateName} are invited to register on TSASports for upcoming benefits.
+                Stand with {candidateName} for Senate, Kano Central {electionYear}.
               </p>
             </div>
-            <a
-              href="https://tsasports.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary shrink-0 px-5 py-2.5 text-[13px] sm:w-auto"
-            >
-              Register on TSASports
-              <ExternalLink size={14} aria-hidden="true" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            {commentsVisible && (
+              <a href="#comments" className="btn-primary shrink-0 px-5 py-2.5 text-[13px] sm:w-auto">
+                <PenLine size={14} aria-hidden="true" />
+                Write a comment
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -124,7 +120,11 @@ export default function Home() {
         </div>
       </section>
 
-      <SupportersSection candidateName={settings.candidateName} />
+      <SupportersSection
+        candidateName={settings.candidateName}
+        electionYear={settings.electionYear}
+        commentsVisible={Boolean(settings.commentsSectionVisible)}
+      />
 
       <VoteBanner settings={settings} />
 

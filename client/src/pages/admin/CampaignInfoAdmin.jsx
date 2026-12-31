@@ -10,11 +10,13 @@ import {
   StatusPill,
   Toggle,
 } from '../../components/admin/AdminUI.jsx';
+import { useSite } from '../../context/SiteContext.jsx';
 import { api } from '../../lib/api.js';
 
-const EMPTY_FORM = { heading: '', description: '', isActive: true };
+const EMPTY_FORM = { heading: '', isActive: true };
 
 export default function CampaignInfoAdmin() {
+  const { settings } = useSite();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -55,7 +57,6 @@ export default function CampaignInfoAdmin() {
     setEditing(item);
     setForm({
       heading: item.heading || '',
-      description: item.description || '',
       isActive: Boolean(item.isActive),
     });
     setFormError('');
@@ -135,7 +136,7 @@ export default function CampaignInfoAdmin() {
       <AdminPageHeader
         eyebrow="Homepage"
         title="Why vote for"
-        description="These ticked points appear under “At a glance” beside the sliding posters. Add, edit, reorder or hide them here — the public site reads this list, not text in the code."
+        description="This is the panel beside the sliding posters on the homepage. Each point you add here is a ticked line under Why vote for, the candidate’s name, and Kano Central."
         actions={
           <button type="button" className="btn-primary" onClick={openCreate}>
             <Plus size={16} aria-hidden="true" />
@@ -143,6 +144,19 @@ export default function CampaignInfoAdmin() {
           </button>
         }
       />
+
+      <div className="admin-card mb-6 overflow-hidden p-0">
+        <div className="bg-green-950 px-5 py-5 text-center">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#E8B4AE]">Why vote for</p>
+          <p className="mt-2 font-display text-xl font-bold leading-tight text-cream-50">{settings.candidateName}</p>
+          <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-cream-300/75">
+            Kano Central · {settings.electionYear}
+          </p>
+        </div>
+        <p className="px-5 py-3.5 text-[12.5px] leading-6 text-ink-soft">
+          The name and year come from Website settings. The ticked list below is what visitors see in this panel.
+        </p>
+      </div>
 
       {notice && (
         <Notice type={notice.type} onClose={() => setNotice(null)} className="mb-5">
@@ -163,7 +177,9 @@ export default function CampaignInfoAdmin() {
       {!loading && !error && items.length === 0 && (
         <div className="admin-card flex flex-col items-center px-6 py-14 text-center">
           <p className="font-display text-2xl font-semibold">No campaign points yet</p>
-          <p className="mt-2 max-w-sm text-sm leading-7 text-ink-soft">Add the ticked points that should appear under “At a glance”.</p>
+          <p className="mt-2 max-w-sm text-sm leading-7 text-ink-soft">
+            Add the ticked points that appear on the homepage Why vote for panel.
+          </p>
           <button type="button" className="btn-primary mt-6" onClick={openCreate}>
             <Plus size={16} aria-hidden="true" />
             Add point
@@ -183,9 +199,6 @@ export default function CampaignInfoAdmin() {
                   <h2 className="font-sans text-[16px] font-bold leading-snug text-green-950">{item.heading}</h2>
                   {!item.isActive && <StatusPill>Hidden</StatusPill>}
                 </div>
-                {item.description && item.description !== item.heading && (
-                  <p className="mt-1.5 text-sm leading-6 text-ink-soft">{item.description}</p>
-                )}
               </div>
               <div className="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end lg:flex-row lg:items-center">
                 <div className="flex items-center gap-2">
@@ -215,8 +228,8 @@ export default function CampaignInfoAdmin() {
       <Modal
         open={modalOpen}
         onClose={() => !saving && setModalOpen(false)}
-        title={editing ? 'Edit campaign point' : 'Add campaign point'}
-        description="This line appears as a ticked item under Why vote for on the homepage."
+        title={editing ? 'Edit Why vote for point' : 'Add Why vote for point'}
+        description="This line appears as a ticked item on the homepage Why vote for panel."
       >
         <form onSubmit={handleSubmit} className="space-y-5">
           {formError && <Notice type="error">{formError}</Notice>}
@@ -233,25 +246,10 @@ export default function CampaignInfoAdmin() {
               maxLength={160}
             />
           </div>
-          <div>
-            <label htmlFor="block-description" className="label">
-              Note <span className="font-medium normal-case tracking-normal text-ink-muted">(optional, admin only)</span>
-            </label>
-            <textarea
-              id="block-description"
-              rows={3}
-              className="field resize-y"
-              value={form.description}
-              onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))}
-              placeholder="Internal note. Not shown on the public list."
-              maxLength={800}
-            />
-            <p className="mt-1.5 text-[11.5px] text-ink-muted">{form.description.length} / 800 characters</p>
-          </div>
           <div className="flex items-center justify-between gap-4 rounded-xl border border-green-900/10 bg-white px-4 py-3.5">
             <div>
-              <p className="text-[13px] font-semibold text-green-950">Show on the homepage panel</p>
-              <p className="mt-0.5 text-xs text-ink-muted">Hidden blocks remain saved but are not shown to visitors.</p>
+              <p className="text-[13px] font-semibold text-green-950">Show on Why vote for</p>
+              <p className="mt-0.5 text-xs text-ink-muted">Hidden points remain saved but are not shown to visitors.</p>
             </div>
             <Toggle
               checked={form.isActive}

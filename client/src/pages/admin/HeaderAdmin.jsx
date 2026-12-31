@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Trash2, UploadCloud } from 'lucide-react';
-import { AdminPageHeader, Notice } from '../../components/admin/AdminUI.jsx';
+import { Notice } from '../../components/admin/AdminUI.jsx';
 import SafeImage from '../../components/SafeImage.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { api } from '../../lib/api.js';
@@ -17,7 +17,7 @@ function LogoFallback() {
   );
 }
 
-export default function HeaderAdmin() {
+export function HeaderBrandingSections() {
   const { settings, setSettings } = useSite();
   const [form, setForm] = useState(() => Object.fromEntries(TEXT_FIELDS.map((key) => [key, settings[key] ?? ''])));
   const [saving, setSaving] = useState(false);
@@ -122,12 +122,6 @@ export default function HeaderAdmin() {
 
   return (
     <>
-      <AdminPageHeader
-        eyebrow="Homepage"
-        title="Header & branding"
-        description="The header follows the approved sketch: photograph on the left, candidate name and “For Senate” in the centre, and the party logo on the right. Upload approved images here."
-      />
-
       {notice && (
         <Notice type={notice.type} onClose={() => setNotice(null)} className="mb-5">
           {notice.text}

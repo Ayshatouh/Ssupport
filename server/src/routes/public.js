@@ -45,7 +45,7 @@ router.get(
   '/campaign-info',
   asyncHandler(async (req, res) => {
     const blocks = await InfoBlock.findAll({
-      where: { isActive: true },
+      where: { isActive: true, isPlaceholder: false },
       order: [
         ['sortOrder', 'ASC'],
         ['id', 'ASC'],

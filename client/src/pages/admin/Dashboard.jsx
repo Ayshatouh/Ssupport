@@ -60,8 +60,8 @@ export default function Dashboard() {
   const quickActions = [
     { label: 'Upload a poster', note: 'Sliding posters', to: '/admin/slides?new=1', Icon: UploadCloud },
     { label: 'Review comments', note: 'Approve or hide comments', to: '/admin/comments', Icon: MessageSquare },
-    { label: 'Edit Why vote for', note: 'Ticked points beside the posters', to: '/admin/campaign-info', Icon: ListChecks },
-    { label: 'Update header', note: 'Photograph, name & party logo', to: '/admin/header', Icon: UserRound },
+    { label: 'Edit Why vote for', note: 'Homepage panel beside the posters', to: '/admin/campaign-info', Icon: ListChecks },
+    { label: 'Website settings', note: 'Header, photograph and search details', to: '/admin/settings', Icon: UserRound },
   ];
 
   return (

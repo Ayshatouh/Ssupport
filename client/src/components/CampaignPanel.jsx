@@ -20,7 +20,10 @@ export default function CampaignPanel({
   officeLine = 'Kano Central · 2027',
   className = '',
 }) {
-  const points = blocks.map((block) => block.heading).filter(Boolean);
+  const points = blocks
+    .filter((block) => !block.isPlaceholder)
+    .map((block) => block.heading)
+    .filter(Boolean);
   const loop = points.length ? [...points, ...points] : [];
 
   return (
@@ -54,9 +57,8 @@ export default function CampaignPanel({
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col px-5 py-5 sm:px-6 sm:py-6 lg:px-5 lg:py-5 xl:px-6 xl:py-6">
-        <p className="eyebrow shrink-0">At a glance</p>
         {points.length > 0 ? (
-          <div className="relative mt-3 min-h-[220px] flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]">
+          <div className="relative min-h-[220px] flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]">
             <ul className="animate-marquee-y hover:[animation-play-state:paused]" aria-label="Campaign points">
               {loop.map((text, index) => (
                 <PointRow key={`${text}-${index}`} text={text} />

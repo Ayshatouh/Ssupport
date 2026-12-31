@@ -1,4 +1,4 @@
-export const FOOTER_CREDIT = 'Courtesy of Hon. Ahmad Muazu (Kawu Rossi) By GAPOPA CLASS 1985.';
+export const FOOTER_CREDIT = 'Courtesy of RUMFOBA Class 1992';
 
 export const DEFAULT_SETTINGS = {
   candidateName: 'Malam Ibrahim Shekarau',
@@ -28,7 +28,7 @@ export const DEFAULT_CAMPAIGN_POINTS = [
   'Leadership and public service',
   'Community engagement across the district',
   'Youth and women participation',
-  'Register on TSASports for upcoming activities',
+  'Stand with Shekarau for Kano Central',
   'A new chapter for Kano Central',
 ];
 

@@ -3,6 +3,7 @@ import { AdminPageHeader, Notice, Spinner } from '../../components/admin/AdminUI
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { api } from '../../lib/api.js';
+import { HeaderBrandingSections } from './HeaderAdmin.jsx';
 
 const FIELDS = ['siteTitle', 'siteDescription'];
 
@@ -96,7 +97,7 @@ export default function SettingsAdmin() {
       <AdminPageHeader
         eyebrow="Settings"
         title="Website settings"
-        description="Manage the search details and your administrator password. Change the header photograph, name and party logo in Header & branding."
+        description="Header photograph, name, party logo, search details, and your password."
       />
 
       {notice && (
@@ -104,6 +105,10 @@ export default function SettingsAdmin() {
           {notice.text}
         </Notice>
       )}
+
+      <div className="mb-6">
+        <HeaderBrandingSections />
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <section className="admin-card p-5 sm:p-7">

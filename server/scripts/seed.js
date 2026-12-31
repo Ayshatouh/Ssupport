@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { config, sequelize, connectDatabase, Admin, Slide, InfoBlock, Setting } from '../src/models/index.js';
 import { DEFAULT_SETTINGS, DEFAULT_INFO_BLOCKS, DEFAULT_SLIDES } from '../src/lib/defaults.js';
 import { ensureAdminUsernameColumn } from '../src/lib/admins.js';
+import { removePlaceholderCampaignPoints } from '../src/lib/info-blocks.js';
 
 export async function seedDatabase() {
   // Admin account: created once from environment variables.
@@ -26,10 +27,9 @@ export async function seedDatabase() {
     await Setting.findOrCreate({ where: { key }, defaults: { key, value: stored, group: 'general' } });
   }
 
+  await removePlaceholderCampaignPoints();
   const infoCount = await InfoBlock.count();
-  const legacySingle = await InfoBlock.findOne({ where: { heading: 'For Kano Central' } });
-  if (infoCount === 0 || (infoCount === 1 && legacySingle)) {
-    if (legacySingle) await InfoBlock.destroy({ where: { id: legacySingle.id } });
+  if (infoCount === 0) {
     await InfoBlock.bulkCreate(
       DEFAULT_INFO_BLOCKS.map((item, index) => ({ ...item, sortOrder: index + 1, isActive: true })),
     );

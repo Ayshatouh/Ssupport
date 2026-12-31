@@ -9,7 +9,6 @@ import {
   Menu,
   MessageSquare,
   Settings,
-  UserRound,
   Users,
   X,
 } from 'lucide-react';
@@ -27,7 +26,6 @@ const NAV_GROUPS = [
     items: [
       { to: '/admin/slides', label: 'Sliding posters', icon: ImageIcon },
       { to: '/admin/campaign-info', label: 'Why vote for', icon: ListChecks },
-      { to: '/admin/header', label: 'Header & branding', icon: UserRound },
     ],
   },
   {
