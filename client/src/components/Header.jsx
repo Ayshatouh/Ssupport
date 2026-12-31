@@ -54,7 +54,7 @@ export default function Header() {
       <header
         className={`sticky top-0 z-50 border-b border-green-900/10 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
           scrolled
-            ? 'relative bg-cream-50/55 shadow-[0_12px_40px_-18px_rgba(6,32,24,0.3)] backdrop-blur-2xl'
+            ? 'relative bg-cream-50/95 shadow-[0_12px_40px_-18px_rgba(6,32,24,0.3)] backdrop-blur-md'
             : 'relative bg-cream-50/95 backdrop-blur-md'
         }`}
       >

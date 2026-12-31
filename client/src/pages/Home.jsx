@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PenLine } from 'lucide-react';
 import Seo from '../components/Seo.jsx';
 import HeroSlider from '../components/HeroSlider.jsx';
@@ -11,7 +11,7 @@ function VoteBanner({ settings }) {
   return (
     <section
       aria-label={`Vote for ${settings.candidateName}`}
-      className="relative isolate overflow-hidden bg-green-950 py-12 text-center text-cream-50 sm:py-16"
+      className="relative z-10 isolate overflow-hidden bg-green-950 py-12 text-center text-cream-50 sm:py-16"
     >
       <div className="absolute inset-0 bg-editorial-dots opacity-60" aria-hidden="true" />
       <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-green-700/25 blur-3xl" aria-hidden="true" />
@@ -43,7 +43,7 @@ function SupportersSection({ candidateName, electionYear, commentsVisible }) {
     <section
       id="supporters"
       aria-labelledby="supporters-heading"
-      className="relative z-20 -mt-16 scroll-mt-28 pb-8 sm:-mt-20 sm:pb-10"
+      className="relative z-20 -mt-16 scroll-mt-[5.75rem] pb-8 sm:-mt-20 sm:pb-10"
     >
       <div className="container-shell">
         <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-green-900/10 bg-white px-5 py-4 shadow-[0_22px_50px_-12px_rgba(6,32,24,0.45),0_8px_16px_-8px_rgba(6,32,24,0.2)] sm:px-6 sm:py-4">
@@ -78,6 +78,8 @@ export default function Home() {
   const { settings, infoBlocks } = useSite();
   const [slides, setSlides] = useState([]);
   const [slidesLoading, setSlidesLoading] = useState(true);
+  const [heroInView, setHeroInView] = useState(true);
+  const heroRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -96,12 +98,30 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <>
       <Seo title={settings.siteTitle} description={settings.siteDescription} />
 
       {/* HEADER HERO — sliding posters on the left (70%), campaign panel on the right (30%) */}
-      <section className="relative z-0 bg-cream-50 pb-8 pt-3 sm:pb-10 sm:pt-4" aria-label="Campaign homepage">
+      <section
+        ref={heroRef}
+        className={`relative z-0 overflow-hidden bg-cream-50 pb-8 pt-3 sm:pb-10 sm:pt-4 ${
+          heroInView ? '' : 'invisible pointer-events-none'
+        }`}
+        aria-label="Campaign homepage"
+        aria-hidden={!heroInView}
+      >
         <div className="container-shell">
           <div className="grid gap-4 lg:h-[calc(100svh-190px)] lg:min-h-[420px] lg:max-h-[820px] lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:gap-5">
             <div className="h-[400px] sm:h-[480px] md:h-[560px] lg:h-full">

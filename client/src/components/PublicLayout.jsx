@@ -2,13 +2,32 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import { scrollToId } from '../lib/scroll.js';
 
 export default function PublicLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
+    const id = hash.replace(/^#/, '');
+    if (!id) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      return undefined;
+    }
+
+    let cancelled = false;
+    const run = () => {
+      if (!cancelled) scrollToId(id);
+    };
+
+    run();
+    const raf = window.requestAnimationFrame(run);
+    const t = window.setTimeout(run, 120);
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+    };
+  }, [pathname, hash]);
 
   return (
     <div className="flex min-h-screen flex-col">

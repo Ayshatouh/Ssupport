@@ -7,8 +7,18 @@ const AUTOPLAY_MS = 6000;
 export default function HeroSlider({ slides = [] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
+  const rootRef = useRef(null);
   const touchStartX = useRef(null);
   const count = slides.length;
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [count]);
 
   useEffect(() => {
     if (index >= count && count > 0) setIndex(0);
@@ -23,10 +33,10 @@ export default function HeroSlider({ slides = [] }) {
   );
 
   useEffect(() => {
-    if (paused || count <= 1) return undefined;
+    if (paused || !inView || count <= 1) return undefined;
     const timer = window.setInterval(() => setIndex((current) => (current + 1) % count), AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [paused, count]);
+  }, [paused, inView, count]);
 
   if (!count) {
     return (
@@ -65,6 +75,7 @@ export default function HeroSlider({ slides = [] }) {
 
   return (
     <div
+      ref={rootRef}
       className="group relative isolate h-full w-full overflow-hidden rounded-[26px] bg-green-950 shadow-soft focus-visible:outline-offset-4"
       role="region"
       aria-roledescription="carousel"
@@ -80,34 +91,31 @@ export default function HeroSlider({ slides = [] }) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div
-        className="flex h-full transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{ transform: `translateX(-${index * 100}%)` }}
-      >
-        {slides.map((slide, slideIndex) => {
-          const active = slideIndex === index;
-          return (
-            <div
-              key={slide.id}
-              className="relative h-full w-full shrink-0 overflow-hidden"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${slideIndex + 1} of ${count}: ${slide.title}`}
-              aria-hidden={!active}
-            >
-              <SafeImage
-                src={slide.imageUrl}
-                alt={slide.imageAlt || slide.title}
-                eager={slideIndex === 0}
-                className="absolute inset-0 h-full w-full"
-                imgClassName="h-full w-full object-cover"
-                fallbackLabel="Poster unavailable"
-              />
-              {slide.caption && <span className="sr-only">{slide.caption}</span>}
-            </div>
-          );
-        })}
-      </div>
+      {slides.map((slide, slideIndex) => {
+        const active = slideIndex === index;
+        return (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              active ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${slideIndex + 1} of ${count}: ${slide.title}`}
+            aria-hidden={!active}
+          >
+            <SafeImage
+              src={slide.imageUrl}
+              alt={slide.imageAlt || slide.title}
+              eager={slideIndex === 0 || active}
+              className="absolute inset-0 h-full w-full"
+              imgClassName="h-full w-full object-cover"
+              fallbackLabel="Poster unavailable"
+            />
+            {slide.caption && <span className="sr-only">{slide.caption}</span>}
+          </div>
+        );
+      })}
 
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-green-950/70 via-green-950/15 to-transparent"

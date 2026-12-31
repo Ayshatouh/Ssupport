@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertCircle, CheckCircle2, Loader2, MessageCircle, PenLine, Send, Users, X } from 'lucide-react';
 import { api, fieldErrorsFrom } from '../lib/api.js';
+import { scrollToId } from '../lib/scroll.js';
 import { useSite } from '../context/SiteContext.jsx';
 
 const EMPTY_FORM = { name: '', message: '', whatsappNumber: '', website: '' };
@@ -355,13 +356,22 @@ export default function CommentsSection() {
     load();
   }, [load]);
 
+  useEffect(() => {
+    if (loading) return undefined;
+    if (window.location.hash !== '#comments') return undefined;
+    const run = () => scrollToId('comments');
+    run();
+    const raf = window.requestAnimationFrame(run);
+    return () => window.cancelAnimationFrame(raf);
+  }, [loading]);
+
   const showCount = Boolean(settings.supportersCountVisible);
 
   return (
     <section
       id="comments"
       aria-labelledby="comments-heading"
-      className="scroll-mt-28 border-t border-green-900/10 bg-cream-100 py-16 sm:py-20 lg:py-24"
+      className="relative z-10 scroll-mt-[5.75rem] min-h-[calc(100svh-5.75rem)] border-t border-green-900/10 bg-cream-100 py-16 sm:py-20 lg:py-24"
     >
       <div className="container-shell">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
