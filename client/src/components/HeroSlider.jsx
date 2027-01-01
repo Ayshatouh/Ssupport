@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ImageOff } from 'lucide-react';
 import SafeImage from './SafeImage.jsx';
 
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 3000;
 
 export default function HeroSlider({ slides = [] }) {
   const [index, setIndex] = useState(0);
@@ -76,7 +76,9 @@ export default function HeroSlider({ slides = [] }) {
   return (
     <div
       ref={rootRef}
-      className="group relative isolate h-full w-full overflow-hidden rounded-[26px] bg-green-950 shadow-soft focus-visible:outline-offset-4"
+      className={`group relative isolate h-full w-full overflow-hidden rounded-[26px] bg-green-950 shadow-soft focus-visible:outline-offset-4 ${
+        paused ? '[&_img]:[animation-play-state:paused]' : ''
+      }`}
       role="region"
       aria-roledescription="carousel"
       aria-label="Sliding posters"
@@ -93,10 +95,11 @@ export default function HeroSlider({ slides = [] }) {
     >
       {slides.map((slide, slideIndex) => {
         const active = slideIndex === index;
+        const zoomIn = slideIndex % 2 === 0;
         return (
           <div
             key={slide.id}
-            className={`absolute inset-0 overflow-hidden transition-opacity duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-700 ease-in-out ${
               active ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
             role="group"
@@ -109,7 +112,15 @@ export default function HeroSlider({ slides = [] }) {
               alt={slide.imageAlt || slide.title}
               eager={slideIndex === 0 || active}
               className="absolute inset-0 h-full w-full"
-              imgClassName="h-full w-full object-cover"
+              imgClassName={`h-full w-full origin-center object-cover ${
+                active
+                  ? zoomIn
+                    ? 'animate-hero-zoom-in'
+                    : 'animate-hero-zoom-out'
+                  : zoomIn
+                    ? 'scale-[1.12]'
+                    : 'scale-100'
+              }`}
               fallbackLabel="Poster unavailable"
             />
             {slide.caption && <span className="sr-only">{slide.caption}</span>}

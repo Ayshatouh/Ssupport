@@ -47,7 +47,7 @@ function focusFirstError(errors) {
   window.requestAnimationFrame(() => document.getElementById(FIELD_IDS[firstKey])?.focus());
 }
 
-function CommentModal({ open, onClose }) {
+function CommentModal({ open, onClose, onPosted }) {
   const titleId = useId();
   const nameRef = useRef(null);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -104,7 +104,7 @@ function CommentModal({ open, onClose }) {
 
     setSubmitting(true);
     try {
-      await api('/comments', {
+      const res = await api('/comments', {
         method: 'POST',
         body: {
           name: form.name.trim(),
@@ -114,7 +114,8 @@ function CommentModal({ open, onClose }) {
         },
       });
       setForm(EMPTY_FORM);
-      setSuccess('Thank you for your support.');
+      setSuccess('Thank you for your support. Your comment is now on this page.');
+      if (res.data?.id) onPosted?.(res.data);
       window.setTimeout(() => onClose(), 1600);
     } catch (err) {
       const details = fieldErrorsFrom(err);
@@ -152,7 +153,7 @@ function CommentModal({ open, onClose }) {
               Write a comment
             </h2>
             <p className="mt-1.5 text-[13px] leading-6 text-ink-soft">
-              Comments appear on this page after the admin approves them. WhatsApp is optional.
+              Your comment appears on this page. WhatsApp is optional.
             </p>
           </div>
           <button
@@ -430,7 +431,7 @@ export default function CommentsSection() {
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-green-100 text-green-800">
                   <MessageCircle size={19} aria-hidden="true" />
                 </span>
-                <p className="mt-4 font-display text-xl font-semibold text-green-950">No approved comments yet.</p>
+                <p className="mt-4 font-display text-xl font-semibold text-green-950">No comments yet.</p>
                 <p className="mt-1.5 max-w-sm text-sm leading-6 text-ink-soft">Be the first to write a comment.</p>
                 <button type="button" className="btn-primary mt-6" onClick={() => setModalOpen(true)}>
                   <PenLine size={16} aria-hidden="true" />
@@ -478,7 +479,16 @@ export default function CommentsSection() {
         </div>
       </div>
 
-      <CommentModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <CommentModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        onPosted={(comment) => {
+          setComments((current) => {
+            if (current.some((item) => item.id === comment.id)) return current;
+            return [comment, ...current];
+          });
+        }}
+      />
     </section>
   );
 }

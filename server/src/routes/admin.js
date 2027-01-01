@@ -278,7 +278,7 @@ router.get(
 
 const commentStatusSchema = z.object({
   status: z.enum(['approved', 'hidden'], {
-    errorMap: () => ({ message: 'Choose approved or hidden.' }),
+    errorMap: () => ({ message: 'Choose visible or hidden.' }),
   }),
 });
 

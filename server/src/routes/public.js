@@ -99,7 +99,7 @@ router.post(
     const data = parseWith(commentSchema, req.body || {});
     // Honeypot field: pretend success without storing spam.
     if (data.website && data.website.trim()) {
-      return res.status(201).json({ data: { received: true, pending: true } });
+      return res.status(201).json({ data: { received: true } });
     }
     if (!validWhatsapp(data.whatsappNumber)) {
       const message = 'Enter a valid WhatsApp number, or leave this field empty.';
@@ -110,9 +110,16 @@ router.post(
       name: data.name,
       message: data.message,
       whatsappNumber: data.whatsappNumber || null,
-      status: 'hidden',
+      status: 'approved',
     });
-    res.status(201).json({ data: { id: row.id, received: true, pending: true } });
+    res.status(201).json({
+      data: {
+        id: row.id,
+        name: row.name,
+        message: row.message,
+        createdAt: row.createdAt,
+      },
+    });
   }),
 );
 

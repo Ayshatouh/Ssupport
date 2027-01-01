@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Check, EyeOff, MessageSquare, Phone, Trash2, Users } from 'lucide-react';
+import { Eye, EyeOff, MessageSquare, Phone, Trash2, Users } from 'lucide-react';
 import {
   ActionButton,
   AdminPageHeader,
@@ -158,7 +158,7 @@ export default function CommentsAdmin() {
       });
       setSettings(res.data);
       setCountDirty(false);
-      setNotice({ type: 'success', text: 'The website will now show the number of approved comments.' });
+      setNotice({ type: 'success', text: 'The website will now show the number of visible comments.' });
     } catch (err) {
       setNotice({ type: 'error', text: err.message || 'The supporters count could not be reset.' });
     } finally {
@@ -176,7 +176,7 @@ export default function CommentsAdmin() {
         type: 'success',
         text:
           status === 'approved'
-            ? `The comment from ${item.name} is now approved and visible on the website.`
+            ? `The comment from ${item.name} is now visible on the website.`
             : `The comment from ${item.name} is now hidden from the website.`,
       });
     } catch (err) {
@@ -207,7 +207,7 @@ export default function CommentsAdmin() {
       <AdminPageHeader
         eyebrow="Community"
         title="Comments"
-        description="New comments are hidden until you approve them. Approve a comment to show it on the website, or hide an approved comment to remove it from public view without deleting it."
+        description="New comments appear on the website immediately. Hide a comment to remove it from the landing page without deleting it, or show it again later."
       />
 
       {notice && (
@@ -251,7 +251,7 @@ export default function CommentsAdmin() {
             <div>
               <h2 className="font-display text-xl font-bold leading-tight">Supporters count</h2>
               <p className="mt-1.5 max-w-xl text-[12.5px] leading-6 text-ink-soft">
-                A large count card beside the comments. It follows the number of approved comments unless you save a
+                A large count card beside the comments. It follows the number of visible comments unless you save a
                 different figure.
               </p>
             </div>
@@ -288,8 +288,8 @@ export default function CommentsAdmin() {
             />
             <p className="mt-1.5 text-[11.5px] text-ink-muted">
               {countManual
-                ? `Showing a custom number. There ${approvedCount === 1 ? 'is' : 'are'} ${approvedCount} approved ${approvedCount === 1 ? 'comment' : 'comments'}.`
-                : `Currently the number of approved comments (${approvedCount}). Save a different number to override.`}
+                ? `Showing a custom number. There ${approvedCount === 1 ? 'is' : 'are'} ${approvedCount} visible ${approvedCount === 1 ? 'comment' : 'comments'}.`
+                : `Currently the number of visible comments (${approvedCount}). Save a different number to override.`}
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
@@ -323,8 +323,8 @@ export default function CommentsAdmin() {
           </span>
           <p className="mt-4 font-display text-2xl font-semibold">No comments yet</p>
           <p className="mt-2 max-w-md text-sm leading-7 text-ink-soft">
-            Comments posted through the homepage form will appear here. New comments stay hidden until you approve
-            them.
+            Comments posted through the homepage form will appear here and on the website. Hide a comment if it should
+            not be shown on the landing page.
           </p>
         </div>
       )}
@@ -334,7 +334,7 @@ export default function CommentsAdmin() {
           <div className="mb-3 flex flex-wrap items-center gap-2 text-[11.5px] text-ink-muted">
             <span>{items.length} total</span>
             <span aria-hidden="true">·</span>
-            <span>{approvedCount} approved</span>
+            <span>{approvedCount} visible</span>
             <span aria-hidden="true">·</span>
             <span>{hiddenCount} hidden</span>
           </div>
@@ -356,7 +356,7 @@ export default function CommentsAdmin() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-sans text-[15px] font-bold leading-snug text-green-950">{item.name}</h2>
-                      {approved ? <StatusPill tone="green">Approved</StatusPill> : <StatusPill tone="amber">Hidden</StatusPill>}
+                      {approved ? <StatusPill tone="green">Visible</StatusPill> : <StatusPill tone="amber">Hidden</StatusPill>}
                     </div>
                     <p className="mt-1 text-[11.5px] text-ink-muted">{formatDateTime(item.createdAt)}</p>
                     <p className="mt-3 whitespace-pre-line break-words text-sm leading-7 text-ink-soft">{item.message}</p>
@@ -387,8 +387,8 @@ export default function CommentsAdmin() {
                         disabled={busy}
                         className="inline-flex items-center justify-center gap-1.5 rounded-full border border-transparent bg-green-900 px-3.5 py-2 text-xs font-semibold text-cream-50 transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        <Check size={14} aria-hidden="true" />
-                        Approve
+                        <Eye size={14} aria-hidden="true" />
+                        Show
                       </button>
                     )}
                     <ActionButton

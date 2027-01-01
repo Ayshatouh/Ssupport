@@ -73,7 +73,7 @@ export default function AdminLogin() {
               One place to keep the campaign current.
             </h1>
             <p className="mt-6 max-w-md text-[15px] leading-8 text-cream-200/70">
-              Upload sliding posters, update Why vote for, approve or hide supporter comments and keep every word accurate.
+              Upload sliding posters, update Why vote for, hide or show supporter comments and keep every word accurate.
             </p>
             <div className="mt-9 inline-flex items-center gap-3 rounded-2xl border border-cream-50/10 bg-cream-50/[0.04] px-4 py-3">
               <ShieldCheck size={18} className="text-cream-300" aria-hidden="true" />

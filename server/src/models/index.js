@@ -105,7 +105,7 @@ export const Comment = sequelize.define(
     name: { type: DataTypes.STRING(80), allowNull: false },
     whatsappNumber: { type: DataTypes.STRING(30), allowNull: true },
     message: { type: DataTypes.TEXT, allowNull: false },
-    status: { type: DataTypes.STRING(20), allowNull: false, defaultValue: 'hidden' },
+    status: { type: DataTypes.STRING(20), allowNull: false, defaultValue: 'approved' },
   },
   {
     tableName: 'comments',

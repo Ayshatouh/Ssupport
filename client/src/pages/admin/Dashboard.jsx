@@ -41,7 +41,7 @@ export default function Dashboard() {
         {
           label: 'Comments',
           value: stats.totalComments,
-          note: `${stats.hiddenComments} waiting for approval, ${stats.approvedComments} approved`,
+          note: `${stats.approvedComments} visible, ${stats.hiddenComments} hidden`,
           to: '/admin/comments',
           Icon: MessageSquare,
           tone: 'bg-accent-light text-accent-dark',
@@ -59,7 +59,7 @@ export default function Dashboard() {
 
   const quickActions = [
     { label: 'Upload a poster', note: 'Sliding posters', to: '/admin/slides?new=1', Icon: UploadCloud },
-    { label: 'Review comments', note: 'Approve or hide comments', to: '/admin/comments', Icon: MessageSquare },
+    { label: 'Review comments', note: 'Hide or show comments', to: '/admin/comments', Icon: MessageSquare },
     { label: 'Edit Why vote for', note: 'Homepage panel beside the posters', to: '/admin/campaign-info', Icon: ListChecks },
     { label: 'Website settings', note: 'Header, photograph and search details', to: '/admin/settings', Icon: UserRound },
   ];
@@ -136,7 +136,7 @@ export default function Dashboard() {
                 <p className="eyebrow">Publishing standard</p>
                 <h2 className="mt-3 font-display text-[1.6rem] font-bold leading-tight">Publish only verified facts.</h2>
                 <p className="mt-3 text-sm leading-7 text-ink-soft">
-                  Approve only comments that are suitable for the public website. Check the homepage after you save.
+                  Hide comments that are not suitable for the public website. Check the homepage after you save.
                 </p>
               </div>
               <div className="mt-6 rounded-2xl bg-green-50 px-4 py-3.5 text-[12.5px] leading-6 text-green-800">

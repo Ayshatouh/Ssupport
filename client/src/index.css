@@ -121,6 +121,14 @@
   .animate-marquee-y {
     animation: marquee-y 28s linear infinite;
   }
+
+  .animate-hero-zoom-in {
+    animation: hero-zoom-in 3s ease-out forwards;
+  }
+
+  .animate-hero-zoom-out {
+    animation: hero-zoom-out 3s ease-out forwards;
+  }
 }
 
 @keyframes marquee-y {
@@ -129,6 +137,24 @@
   }
   to {
     transform: translateY(-50%);
+  }
+}
+
+@keyframes hero-zoom-in {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes hero-zoom-out {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
